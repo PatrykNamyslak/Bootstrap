@@ -30,12 +30,16 @@ class Application {
         }
     }
 
-    public function dbConnection(): PDO {
+    public function dbConnection(bool $noDatabase = false): PDO {
         if (!isset($this->dbConnection)) {
             $database = $_ENV['DB_NAME'];
             $host = $_ENV['DB_HOST'];
             $port = $_ENV['DB_PORT'];
-            $this->dbConnection = new PDO("mysql:host={$host};port={$port};dbname={$database};charset=utf8mb4", $_ENV['DB_USER'], $_ENV['DB_PASS']);
+            $dsn = match (true) {
+                $noDatabase => "mysql:host={$host};port={$port};charset=utf8mb4",
+                default => "mysql:host={$host};port={$port};dbname={$database};charset=utf8mb4",
+            };
+            $this->dbConnection = new PDO($dsn, $_ENV['DB_USER'], $_ENV['DB_PASS']);
             $this->dbConnection->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
         }
         return $this->dbConnection;
