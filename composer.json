@@ -1,0 +1,27 @@
+{
+    "name": "patryknamyslak/bootstrap",
+    "description": "Everything you need to kickstart a PHP application",
+    "type": "library",
+    "require": {
+        "vlucas/phpdotenv": "^5.8",
+        "php": "^8.5"
+    },
+    "require-dev": {
+        "symfony/var-dumper": "^8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "PatrykNamyslak\\Bootstrap\\": "./"
+        }
+    },
+    "authors": [
+        {
+            "name": "Patryk",
+            "email": "patryk@namyslak.com"
+        }
+    ],
+    "license": ["proprietary"],
+    "bin": [
+        "bin/make-bootstrap"
+    ]
+}
