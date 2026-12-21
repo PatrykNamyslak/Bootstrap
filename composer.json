@@ -20,8 +20,5 @@
             "email": "patryk@namyslak.com"
         }
     ],
-    "license": ["proprietary"],
-    "bin": [
-        "bin/make-bootstrap"
-    ]
+    "license": ["proprietary"]
 }
