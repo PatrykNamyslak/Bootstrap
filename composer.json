@@ -4,7 +4,8 @@
     "type": "library",
     "require": {
         "vlucas/phpdotenv": "^5.8",
-        "php": "^8.5"
+        "php": "^8.5",
+        "robmorgan/phinx": "^0.16.12"
     },
     "require-dev": {
         "symfony/var-dumper": "^8.2"
